@@ -46,12 +46,6 @@ target_compile_definitions(appKJ_GO PRIVATE KJ_GO_SOURCE_DIR="${CMAKE_CURRENT_SO
 set_source_files_properties(qml/theme/Theme.qml PROPERTIES
     QT_QML_SINGLETON_TYPE TRUE
 )
-set_source_files_properties(qml/modules/gojuon/KanaCatalog.qml PROPERTIES
-    QT_QML_SINGLETON_TYPE TRUE
-)
-set_source_files_properties(qml/modules/hangul/HangulCatalog.qml PROPERTIES
-    QT_QML_SINGLETON_TYPE TRUE
-)
 
 qt_add_qml_module(appKJ_GO
     URI KJ_GO
@@ -61,22 +55,17 @@ qt_add_qml_module(appKJ_GO
         qml/shell/AppShell.qml
         qml/shell/AppTopBar.qml
         qml/shell/AppSideBar.qml
-        qml/shell/ModulePlaceholder.qml
         qml/theme/Theme.qml
         qml/theme/LightPalette.qml
         qml/theme/DarkPalette.qml
         qml/components/KanaCell.qml
         qml/components/ScriptToggle.qml
         qml/components/Kbd.qml
-        qml/modules/gojuon/KanaCatalog.qml
         qml/modules/gojuon/PosCatalog.qml
-        qml/modules/hangul/HangulCatalog.qml
         qml/modules/gojuon/KanaOverviewPage.qml
-        qml/modules/gojuon/KanaDetailPage.qml
         qml/modules/gojuon/FlashcardPage.qml
         qml/modules/gojuon/VocabPage.qml
         qml/modules/gojuon/ProgressPage.qml
-        qml/modules/gojuon/WeakQueuePage.qml
         qml/modules/game/GamePage.qml
         qml/modules/game/MemoryMatchPage.qml
         qml/modules/game/MemorySetup.qml
@@ -119,6 +108,17 @@ qt_add_resources(appKJ_GO "kana_audio"
     PREFIX "/qt/qml/KJ_GO"
     BASE "${CMAKE_CURRENT_SOURCE_DIR}"
     FILES ${KANA_AUDIO_FILES}
+)
+
+set(GAME_AUDIO_FILES
+    "${CMAKE_CURRENT_SOURCE_DIR}/audio/game/whack-correct.mp3"
+    "${CMAKE_CURRENT_SOURCE_DIR}/audio/game/whack-wrong.mp3"
+)
+
+qt_add_resources(appKJ_GO "game_audio"
+    PREFIX "/qt/qml/KJ_GO"
+    BASE "${CMAKE_CURRENT_SOURCE_DIR}"
+    FILES ${GAME_AUDIO_FILES}
 )
 
 qt_add_resources(appKJ_GO "study_seed"

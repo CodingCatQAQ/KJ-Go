@@ -10,8 +10,6 @@ Item {
     property int currentModule: 0
     property string studyView: "overview"
     property bool katakana: false
-    property string selectedRomaji: "a"
-    property string filter: "all"
     property string language: "ja"
     property string kanaChart: "seion"
     property string flashQueue: "today"
@@ -97,7 +95,6 @@ Item {
         language: root.language
         studyView: root.studyView
         kanaChart: root.kanaChart
-        filter: root.filter
         counts: root.counts
         weakCount: root.weakCount
         reviewCount: root.reviewCount
@@ -107,7 +104,6 @@ Item {
         gameView: root.gameView
         onOpenStudy: root.showStudy(view)
         onPickGame: root.gameView = id
-        onPickFilter: root.filter = id
         onPickQueue: root.flashQueue = id
         onPickFront: root.flashFront = id
         onPickProgress: root.progressView = id
@@ -178,16 +174,6 @@ Item {
                 layoutId: root.studyLayout
                 katakana: root.katakana
                 onToggleScript: root.katakana = katakana
-            }
-            KanaDetailPage {
-                anchors.fill: parent
-                visible: root.studyView === "detail"
-                katakana: root.katakana
-                romaji: root.selectedRomaji
-                mastery: "new"
-                weak: false
-                onBack: root.showStudy("overview")
-                onStep: root.selectedRomaji = KanaCatalog.step(root.selectedRomaji, direction)
             }
             VocabPage {
                 anchors.fill: parent
@@ -260,18 +246,8 @@ Item {
 
     Shortcut {
         sequence: "Esc"
-        enabled: root.studyView === "detail" || root.currentModule === 1
+        enabled: root.currentModule === 1
         onActivated: root.showStudy("overview")
-    }
-    Shortcut {
-        sequence: "Left"
-        enabled: root.currentModule === 0 && root.studyView === "detail"
-        onActivated: root.selectedRomaji = KanaCatalog.step(root.selectedRomaji, -1)
-    }
-    Shortcut {
-        sequence: "Right"
-        enabled: root.currentModule === 0 && root.studyView === "detail"
-        onActivated: root.selectedRomaji = KanaCatalog.step(root.selectedRomaji, 1)
     }
     Shortcut {
         sequence: "Tab"

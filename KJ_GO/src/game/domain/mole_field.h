@@ -9,7 +9,7 @@ enum class WhackOutcome { Empty, Correct, Wrong };
 
 class MoleField {
 public:
-    static constexpr int kHoleCount = 6;
+    static constexpr int kHoleCount = 9;
 
     void reset();
     bool pop(int hole, const QString &wordId, const QString &label, bool target);

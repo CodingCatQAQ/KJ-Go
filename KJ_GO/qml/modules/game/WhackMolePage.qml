@@ -24,6 +24,13 @@ Item {
     onRunningChanged: whackMole.setRunning(running)
     Component.onCompleted: whackMole.setRunning(running)
 
+    Connections {
+        target: whackMole
+        function onScored(correct) {
+            kanaPlayer.playEffect(correct ? "whack-correct" : "whack-wrong")
+        }
+    }
+
     Rectangle { anchors.fill: parent; color: Theme.bg }
 
     WhackSetup {

@@ -116,20 +116,6 @@ QVariantList WhackMoleGame::recap() const
     return m_recap;
 }
 
-bool WhackMoleGame::canStart(const QString &tierId) const
-{
-    const WhackTier tier = WhackTier::fromId(tierId);
-    return tier.valid() && m_usableWords.size() >= WhackTier::kMinimumWords;
-}
-
-int WhackMoleGame::shortfall(const QString &tierId) const
-{
-    if (!WhackTier::fromId(tierId).valid())
-        return 0;
-    const int lack = WhackTier::kMinimumWords - m_usableWords.size();
-    return lack > 0 ? lack : 0;
-}
-
 bool WhackMoleGame::start(const QString &tierId, const QString &direction)
 {
     const WhackTier tier = WhackTier::fromId(tierId);
@@ -160,6 +146,7 @@ void WhackMoleGame::whack(int hole)
             m_nextSpawnAt = clock + kSpawnGapMs;
         m_holes->sync(m_field);
         emit changed();
+        emit scored(false);
         return;
     }
     finishPrompt(true);
@@ -383,6 +370,7 @@ void WhackMoleGame::finishPrompt(bool correct)
     m_resumeAt = now() + kBetweenMs;
     m_store.rate(wordId, correct, QStringLiteral("whack"), promptFaceId(m_face));
     emit changed();
+    emit scored(correct);
 }
 
 void WhackMoleGame::clearField()

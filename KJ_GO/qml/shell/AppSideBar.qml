@@ -8,7 +8,6 @@ Item {
     property string language: "ja"
     property string studyView: "overview"
     property string kanaChart: "seion"
-    property string filter: "all"
     property var counts: ({ total: 0, mastered: 0, learning: 0, fresh: 0 })
     property int weakCount: 0
     property int reviewCount: 0
@@ -18,7 +17,6 @@ Item {
     property string gameView: "memory"
     signal openStudy(string view)
     signal pickGame(string id)
-    signal pickFilter(string id)
     signal pickQueue(string id)
     signal pickFront(string id)
     signal pickProgress(string id)
@@ -66,10 +64,8 @@ Item {
         id: nav
         property string label: ""
         property string meta: ""
-        property bool metaSerif: false
         property bool active: false
         property bool soon: false
-        property bool coralDot: false
         signal picked()
         implicitHeight: 36
         radius: Theme.radiusMd
@@ -97,14 +93,14 @@ Item {
             }
         }
         Text {
-            visible: nav.meta !== "" && !nav.soon && !nav.coralDot
+            visible: nav.meta !== "" && !nav.soon
             anchors.right: parent.right
             anchors.rightMargin: 12
             anchors.verticalCenter: parent.verticalCenter
             text: nav.meta
             color: Theme.textMuted
-            font.family: nav.metaSerif ? Theme.fontDisplay : Theme.fontBody
-            font.pixelSize: nav.metaSerif ? 16 : 12
+            font.family: Theme.fontBody
+            font.pixelSize: 12
         }
         Rectangle {
             visible: nav.soon
@@ -126,16 +122,6 @@ Item {
                 font.pixelSize: 10
                 font.letterSpacing: 1
             }
-        }
-        Rectangle {
-            visible: nav.coralDot
-            anchors.right: parent.right
-            anchors.rightMargin: 12
-            anchors.verticalCenter: parent.verticalCenter
-            width: 8
-            height: 8
-            radius: 4
-            color: Theme.langKo
         }
         HoverHandler { id: navHover; enabled: !nav.soon }
         TapHandler {

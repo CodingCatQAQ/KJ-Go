@@ -286,15 +286,9 @@ void StudyStore::ensureQueryCache() const
     m_reviewCache.clear();
 }
 
-QString StudyStore::error() const
-{
-    return m_error;
-}
-
 void StudyStore::setError(const QString &message)
 {
     m_error = message;
-    emit errorChanged();
 }
 
 QString StudyStore::lastError() const
@@ -1781,8 +1775,6 @@ QString StudyStore::addVocab(const QString &setId, const QString &lang, const QV
         m_db.rollback();
         if (m_error.isEmpty())
             setError(QStringLiteral("词汇没有写入"));
-        else
-            emit errorChanged();
         return {};
     }
     setError({});
@@ -1845,8 +1837,6 @@ bool StudyStore::updateVocab(const QString &itemId, const QVariantMap &fields)
         m_db.rollback();
         if (m_error.isEmpty())
             setError(QStringLiteral("词汇没有保存"));
-        else
-            emit errorChanged();
         return false;
     }
     setError({});

@@ -9,9 +9,10 @@ Item {
 
     readonly property bool wordFace: whackMole.moleFace === "word"
     readonly property int columns: 3
+    readonly property int rows: 3
     readonly property int gap: 16
     readonly property int cellW: parent ? Math.floor((parent.width - gap * (columns - 1)) / columns) : 0
-    readonly property int cellH: parent ? Math.floor((parent.height - gap) / 2) : 0
+    readonly property int cellH: parent ? Math.floor((parent.height - gap * (rows - 1)) / rows) : 0
 
     x: (index % columns) * (cellW + gap)
     y: Math.floor(index / columns) * (cellH + gap)

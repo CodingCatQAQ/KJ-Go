@@ -1,5 +1,4 @@
 import QtQuick
-import "../../shell"
 
 Item {
     id: root
@@ -21,13 +20,5 @@ Item {
         setId: root.setId
         running: root.running && root.view === "whack"
         onOpenVocab: root.openVocab()
-    }
-
-    ModulePlaceholder {
-        anchors.fill: parent
-        visible: root.view !== "memory" && root.view !== "whack"
-        title: "游戏"
-        kana: "遊"
-        note: "这个玩法还在规划里。"
     }
 }

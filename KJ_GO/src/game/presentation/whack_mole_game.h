@@ -51,8 +51,6 @@ public:
     MoleHoleModel *holes() const;
     QVariantList recap() const;
 
-    Q_INVOKABLE bool canStart(const QString &tierId) const;
-    Q_INVOKABLE int shortfall(const QString &tierId) const;
     Q_INVOKABLE bool start(const QString &tierId, const QString &direction);
     Q_INVOKABLE void whack(int hole);
     Q_INVOKABLE void again();
@@ -66,6 +64,7 @@ public slots:
 signals:
     void changed();
     void setIdChanged();
+    void scored(bool correct);
 
 private slots:
     void tick();

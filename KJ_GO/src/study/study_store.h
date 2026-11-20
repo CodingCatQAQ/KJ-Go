@@ -11,13 +11,11 @@ class StudyStore : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(int revision READ revision NOTIFY changed)
-    Q_PROPERTY(QString error READ error NOTIFY errorChanged)
     Q_PROPERTY(QString language READ language WRITE setLanguage NOTIFY languageChanged)
 public:
     explicit StudyStore(QObject *parent = nullptr);
 
     int revision() const;
-    QString error() const;
     QString language() const;
     void setLanguage(const QString &language);
 
@@ -40,7 +38,6 @@ public:
 
 signals:
     void changed();
-    void errorChanged();
     void languageChanged();
 
 private:

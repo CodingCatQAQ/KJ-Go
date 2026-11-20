@@ -49,8 +49,6 @@ public:
     MemoryCardModel *cards() const;
     QVariantList recap() const;
 
-    Q_INVOKABLE bool canStart(int side) const;
-    Q_INVOKABLE int shortfall(int side) const;
     Q_INVOKABLE bool start(int side);
     Q_INVOKABLE void flip(int index);
     Q_INVOKABLE void again();

@@ -81,12 +81,12 @@ Item {
             focusLayout()
     }
 
-    function chooseInitial(short) {
-        pickedInitial = short
+    function chooseInitial(initial) {
+        pickedInitial = initial
         var row = null
         var rows = board.rows || []
         for (var i = 0; i < rows.length; ++i) {
-            if (rows[i].short === short) {
+            if (rows[i].short === initial) {
                 row = rows[i]
                 break
             }

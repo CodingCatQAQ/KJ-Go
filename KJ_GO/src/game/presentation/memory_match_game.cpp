@@ -100,21 +100,6 @@ QVariantList MemoryMatchGame::recap() const
     return m_recap;
 }
 
-bool MemoryMatchGame::canStart(int side) const
-{
-    const BoardTier tier = BoardTier::fromSide(side);
-    return tier.valid() && m_usableWords.size() >= tier.pairs();
-}
-
-int MemoryMatchGame::shortfall(int side) const
-{
-    const BoardTier tier = BoardTier::fromSide(side);
-    if (!tier.valid())
-        return 0;
-    const int lack = tier.pairs() - m_usableWords.size();
-    return lack > 0 ? lack : 0;
-}
-
 bool MemoryMatchGame::start(int side)
 {
     const BoardTier tier = BoardTier::fromSide(side);
