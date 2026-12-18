@@ -21,4 +21,20 @@ Item {
         running: root.running && root.view === "whack"
         onOpenVocab: root.openVocab()
     }
+
+    BluffPage {
+        anchors.fill: parent
+        visible: root.view === "bluff"
+        setId: root.setId
+        running: root.running && root.view === "bluff"
+        onOpenVocab: root.openVocab()
+    }
+
+    SpellPage {
+        anchors.fill: parent
+        visible: root.view === "spell"
+        setId: root.setId
+        running: root.running && root.view === "spell"
+        onOpenVocab: root.openVocab()
+    }
 }

@@ -38,6 +38,16 @@ qt_add_executable(appKJ_GO
     src/game/presentation/mole_hole_model.cpp
     src/game/presentation/whack_mole_game.h
     src/game/presentation/whack_mole_game.cpp
+    src/game/domain/bluff_round.h
+    src/game/domain/bluff_round.cpp
+    src/game/presentation/bluff_drop_model.h
+    src/game/presentation/bluff_drop_model.cpp
+    src/game/presentation/bluff_game.h
+    src/game/presentation/bluff_game.cpp
+    src/game/domain/spell_round.h
+    src/game/domain/spell_round.cpp
+    src/game/presentation/spell_game.h
+    src/game/presentation/spell_game.cpp
 )
 
 target_include_directories(appKJ_GO PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
@@ -78,6 +88,12 @@ qt_add_qml_module(appKJ_GO
         qml/modules/game/WhackBoard.qml
         qml/modules/game/WhackHole.qml
         qml/modules/game/WhackResult.qml
+        qml/modules/game/BluffPage.qml
+        qml/modules/game/BluffSetup.qml
+        qml/modules/game/BluffResult.qml
+        qml/modules/game/SpellPage.qml
+        qml/modules/game/SpellSetup.qml
+        qml/modules/game/SpellResult.qml
     RESOURCES
         qml/theme/qmldir
         qml/shell/qmldir
@@ -113,6 +129,9 @@ qt_add_resources(appKJ_GO "kana_audio"
 set(GAME_AUDIO_FILES
     "${CMAKE_CURRENT_SOURCE_DIR}/audio/game/whack-correct.mp3"
     "${CMAKE_CURRENT_SOURCE_DIR}/audio/game/whack-wrong.mp3"
+    "${CMAKE_CURRENT_SOURCE_DIR}/audio/game/match-correct.mp3"
+    "${CMAKE_CURRENT_SOURCE_DIR}/audio/game/match-wrong.mp3"
+    "${CMAKE_CURRENT_SOURCE_DIR}/audio/game/spell-wrong.mp3"
 )
 
 qt_add_resources(appKJ_GO "game_audio"

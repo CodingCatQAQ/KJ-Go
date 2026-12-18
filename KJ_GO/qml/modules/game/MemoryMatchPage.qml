@@ -20,6 +20,13 @@ Item {
         restoreMode: Binding.RestoreNone
     }
 
+    Connections {
+        target: memoryMatch
+        function onScored(correct) {
+            kanaPlayer.playEffect(correct ? "match-correct" : "match-wrong")
+        }
+    }
+
     Rectangle { anchors.fill: parent; color: Theme.bg }
 
     MemorySetup {

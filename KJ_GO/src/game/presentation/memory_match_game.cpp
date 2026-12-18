@@ -126,6 +126,7 @@ void MemoryMatchGame::flip(int index)
     }
     m_resolving = true;
     m_resolveMatched = outcome == FlipOutcome::Match;
+    emit scored(m_resolveMatched);
     emit changed();
     m_settleTimer.start(m_resolveMatched ? kMatchHoldMs : kMissHoldMs);
 }

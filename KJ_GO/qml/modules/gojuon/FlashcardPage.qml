@@ -176,6 +176,7 @@ Item {
         if (!flipped || finished || !currentId)
             return
         studyStore.rate(currentId, correct, "flashcard", promptKind())
+        kanaPlayer.playEffect(correct ? "match-correct" : "spell-wrong")
         if (correct)
             correctCount += 1
         else

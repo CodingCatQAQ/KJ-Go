@@ -61,6 +61,7 @@ public slots:
 signals:
     void changed();
     void setIdChanged();
+    void scored(bool correct);
 
 private slots:
     void settle();
